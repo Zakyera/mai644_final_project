@@ -1,0 +1,29 @@
+--- a/src/KimeraVioRos.cpp
++++ b/src/KimeraVioRos.cpp
+@@ -34,6 +34,10 @@
+ // Dependencies from ROS
+ #include <geometry_msgs/Transform.h>
+ #include <nav_msgs/Odometry.h>
++namespace cv_switch {
++void initialize();
++void onNative(const nav_msgs::Odometry&);
++}
+ #include <ros/ros.h>
+ #include <sensor_msgs/PointCloud2.h>
+ #include <sensor_msgs/point_cloud2_iterator.h>
+@@ -1163,6 +1167,7 @@
+   }
+ 
+   ros::NodeHandle nh;
++  cv_switch::initialize();
+   headless_odometry_pub_ =
+       nh.advertise<nav_msgs::Odometry>("odometry", 10, true);
+   LOG(INFO) << "Kimera headless odometry publisher enabled on topic '"
+@@ -1302,6 +1307,7 @@
+     }
+ 
+     headless_odometry_pub_.publish(odometry_msg);
++    cv_switch::onNative(odometry_msg);
+   } catch (const std::exception& e) {
+     LOG(WARNING) << "Kimera headless odometry publish skipped: " << e.what();
+   } catch (...) {

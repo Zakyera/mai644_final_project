@@ -1,0 +1,82 @@
+{
+  "seed": 731211,
+  "epochs": 4,
+  "block": "0.svt.blocks.1.1",
+  "parameters": 1839104,
+  "changed_parameters_after_fp16": 1802103,
+  "block_update_l2": 1.3153305681007776,
+  "encoder_lr": 1e-05,
+  "head_lr": 0.0001,
+  "calibration_history": [
+    {
+      "static_n": 26174,
+      "moving_n": 7717,
+      "static_kept": 24866,
+      "moving_caught": 1379,
+      "retention": 0.9500267440971957,
+      "recall": 0.17869638460541662,
+      "epoch": 1,
+      "threshold": 0.4271102845668793,
+      "train_bce": 0.26222514174788536
+    },
+    {
+      "static_n": 26174,
+      "moving_n": 7717,
+      "static_kept": 24866,
+      "moving_caught": 1434,
+      "retention": 0.9500267440971957,
+      "recall": 0.18582350654399377,
+      "epoch": 2,
+      "threshold": 0.40330302715301514,
+      "train_bce": 0.25062301771336054
+    },
+    {
+      "static_n": 26174,
+      "moving_n": 7717,
+      "static_kept": 24866,
+      "moving_caught": 1507,
+      "retention": 0.9500267440971957,
+      "recall": 0.1952831411170144,
+      "epoch": 3,
+      "threshold": 0.37547197937965393,
+      "train_bce": 0.24175706110784337
+    },
+    {
+      "static_n": 26174,
+      "moving_n": 7717,
+      "static_kept": 24866,
+      "moving_caught": 1547,
+      "retention": 0.9500267440971957,
+      "recall": 0.2004665025268887,
+      "epoch": 4,
+      "threshold": 0.4263826608657837,
+      "train_bce": 0.23217941462589078
+    }
+  ],
+  "cutoff": 0.4263826608657837,
+  "selected_epoch": 4,
+  "checkpoint_sha256": "85b13c0f3096e85f855cddc1b2656596945cdb05f731cbef06cdfdff272e91e1",
+  "original_head_sha256": "68a0785df82c99892e444e3a5f02280f11ecca1077d4b4efa827b0d4b404f42f",
+  "train_scenes": [
+    "ambush_2",
+    "ambush_4",
+    "ambush_5",
+    "ambush_6",
+    "ambush_7",
+    "bamboo_1",
+    "bamboo_2",
+    "bandage_1",
+    "bandage_2",
+    "cave_2",
+    "cave_4",
+    "mountain_1",
+    "sleeping_1",
+    "sleeping_2"
+  ],
+  "calibration_scenes": [
+    "alley_1",
+    "alley_2",
+    "shaman_2",
+    "shaman_3"
+  ]
+}

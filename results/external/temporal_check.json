@@ -1,0 +1,29 @@
+[
+  {
+    "scene": 0,
+    "batch": 2,
+    "n": 300,
+    "median_flow_px": 0.0,
+    "max_flow_px": 0.0,
+    "median_sigma_px": 0.0,
+    "max_sigma_px": 0.0
+  },
+  {
+    "scene": 42,
+    "batch": 2,
+    "n": 300,
+    "median_flow_px": 0.0,
+    "max_flow_px": 0.0,
+    "median_sigma_px": 0.0,
+    "max_sigma_px": 0.0
+  },
+  {
+    "scene": 137,
+    "batch": 2,
+    "n": 300,
+    "median_flow_px": 0.0,
+    "max_flow_px": 0.0,
+    "median_sigma_px": 0.0,
+    "max_sigma_px": 0.0
+  }
+]

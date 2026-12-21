@@ -1,0 +1,37 @@
+--- a/src/RosVisualizer.cpp
++++ b/src/RosVisualizer.cpp
+@@ -1,3 +1,8 @@
++#include <nav_msgs/Odometry.h>
++namespace cv_switch {
++void initialize();
++void onNative(const nav_msgs::Odometry&);
++}
+ /**
+  * @file   RosDisplay.cpp
+  * @brief  Publishes 2D data sent in the display_queue in Kimera. This publishes
+@@ -57,6 +62,7 @@
+ 
+   // Publishers
+   odometry_pub_ = nh_.advertise<nav_msgs::Odometry>("odometry", 1, true);
++  cv_switch::initialize();
+   frontend_stats_pub_ =
+       nh_.advertise<std_msgs::Float64MultiArray>("frontend_stats", 1);
+   resiliency_pub_ = nh_.advertise<std_msgs::Float64MultiArray>("resiliency", 1);
+@@ -370,6 +376,7 @@
+   }
+   // Publish message
+   odometry_pub_.publish(odometry_msg);
++  cv_switch::onNative(odometry_msg);
+ }
+ 
+ void RosVisualizer::publishFrontendStats(
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -36,6 +36,7 @@
+   src/RosOnlineDataProvider.cpp
+   src/RosDisplay.cpp
+   src/RosVisualizer.cpp
++  src/LiveSwitch.cpp
+   src/RosLoopClosureVisualizer.cpp
+   src/LcdRegistrationServer.cpp
+   src/utils/UtilsRos.cpp

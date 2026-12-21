@@ -1,0 +1,82 @@
+{
+  "all": {
+    "frozen": {
+      "deployment": {
+        "static_n": 28524,
+        "moving_n": 8585,
+        "static_kept": 26345,
+        "moving_caught": 4310,
+        "retention": 0.9236081895947272,
+        "recall": 0.5020384391380315
+      },
+      "matched_95": {
+        "static_n": 28524,
+        "moving_n": 8585,
+        "static_kept": 27098,
+        "moving_caught": 3340,
+        "retention": 0.9500070116393212,
+        "recall": 0.3890506697728596
+      },
+      "matched_test_cutoff": 0.2838013470172882
+    },
+    "tuned": {
+      "deployment": {
+        "static_n": 28524,
+        "moving_n": 8585,
+        "static_kept": 26025,
+        "moving_caught": 5089,
+        "retention": 0.9123895666806899,
+        "recall": 0.5927781013395457
+      },
+      "matched_95": {
+        "static_n": 28524,
+        "moving_n": 8585,
+        "static_kept": 27098,
+        "moving_caught": 3775,
+        "retention": 0.9500070116393212,
+        "recall": 0.43972044263249854
+      },
+      "matched_test_cutoff": 0.26657068729400635
+    }
+  },
+  "correct_lk": {
+    "frozen": {
+      "deployment": {
+        "static_n": 23088,
+        "moving_n": 3197,
+        "static_kept": 21958,
+        "moving_caught": 1601,
+        "retention": 0.9510568260568261,
+        "recall": 0.5007819831091649
+      },
+      "matched_95": {
+        "static_n": 23088,
+        "moving_n": 3197,
+        "static_kept": 21934,
+        "moving_caught": 1619,
+        "retention": 0.950017325017325,
+        "recall": 0.5064122614951517
+      },
+      "matched_test_cutoff": 0.3930932581424713
+    },
+    "tuned": {
+      "deployment": {
+        "static_n": 23088,
+        "moving_n": 3197,
+        "static_kept": 21885,
+        "moving_caught": 1889,
+        "retention": 0.9478950103950103,
+        "recall": 0.5908664372849547
+      },
+      "matched_95": {
+        "static_n": 23088,
+        "moving_n": 3197,
+        "static_kept": 21934,
+        "moving_caught": 1857,
+        "retention": 0.950017325017325,
+        "recall": 0.5808570534876447
+      },
+      "matched_test_cutoff": 0.41424626111984253
+    }
+  }
+}

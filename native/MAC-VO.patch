@@ -1,0 +1,45 @@
+diff --git a/Evaluation/MetricsSeq.py b/Evaluation/MetricsSeq.py
+index 4823009..208a232 100644
+--- a/Evaluation/MetricsSeq.py
++++ b/Evaluation/MetricsSeq.py
+@@ -6,10 +6,13 @@ from evo.core.metrics import PoseRelation, Unit
+ 
+ NEED_ALIGN_SCALE = {"dpvo", "droid", "tartanvo_mono"}
+ 
++# evo >= 1.34 rejects full alignment plus origin-only alignment.
++# Keep the full SE(3) alignment used by these metrics.
++
+ def evaluateRTE(gt_traj: PosePath3D, est_traj: PosePath3D, correct_scale=False):
+     result = main_rpe.rpe(gt_traj, est_traj, 
+                           pose_relation=PoseRelation.translation_part,
+-                          align_origin=True,
++                          align_origin=False,
+                           align=True,
+                           correct_scale=correct_scale,
+                           delta=1, delta_unit=Unit.frames)
+@@ -18,7 +21,7 @@ def evaluateRTE(gt_traj: PosePath3D, est_traj: PosePath3D, correct_scale=False):
+ def evaluateATE(gt_traj: PosePath3D, est_traj: PosePath3D, correct_scale=False):
+     result = main_ape.ape(gt_traj, est_traj, 
+                           pose_relation=PoseRelation.translation_part,
+-                          align_origin=True,
++                          align_origin=False,
+                           align=True,
+                           correct_scale=correct_scale)
+     return result
+@@ -34,7 +37,7 @@ def evaluateROE(gt_traj: PosePath3D, est_traj: PosePath3D, correct_scale=False):
+     # to 1e-4 (or a more relaxed value)
+     result = main_rpe.rpe(gt_traj, est_traj,
+                           pose_relation=PoseRelation.rotation_angle_deg,
+-                          align_origin=True,
++                          align_origin=False,
+                           align=True,
+                           correct_scale=correct_scale,
+                           delta=1, delta_unit=Unit.frames)
+@@ -46,6 +49,6 @@ def evaluateRPE(gt_traj: PosePath3D, est_traj: PosePath3D, correct_scale=False):
+     """
+     result = main_rpe.rpe(gt_traj, est_traj,
+                           pose_relation=PoseRelation.full_transformation,
+-                          align_origin=True, align=True, correct_scale=correct_scale,
++                          align_origin=False, align=True, correct_scale=correct_scale,
+                           delta=1, delta_unit=Unit.frames)
+     return result

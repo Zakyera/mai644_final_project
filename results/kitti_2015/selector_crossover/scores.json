@@ -1,0 +1,83 @@
+{
+  "corner_strength_median_percentile": {
+    "Kimera": 98.45574547300728,
+    "MAC-VO": 49.38325353888819
+  },
+  "totals": {
+    "Kimera": {
+      "selected": 59856,
+      "scored": 11299,
+      "lk_hits": 6348,
+      "mac_hits": 8147,
+      "lk_missing": 124,
+      "lk_pct": 56.18196300557572,
+      "lk_scene_mean_pct": 56.558392587414744,
+      "lk_median_returned_px": 0.7075183018054376,
+      "mac_pct": 72.10372599345075,
+      "mac_scene_mean_pct": 71.76500498070476,
+      "mac_median_returned_px": 0.46890751816053683
+    },
+    "MAC-VO": {
+      "selected": 59856,
+      "scored": 12183,
+      "lk_hits": 6167,
+      "mac_hits": 10226,
+      "lk_missing": 198,
+      "lk_pct": 50.61971599770172,
+      "lk_scene_mean_pct": 53.4692528468431,
+      "lk_median_returned_px": 0.9349583888332931,
+      "mac_pct": 83.93663301321513,
+      "mac_scene_mean_pct": 84.62857498094976,
+      "mac_median_returned_px": 0.3483246553934381
+    }
+  },
+  "differences": {
+    "selector_lk": {
+      "points": -5.562247007873999,
+      "ci95": [
+        -7.693518311547498,
+        -3.338321885342189
+      ]
+    },
+    "selector_mac": {
+      "points": 11.832907019764377,
+      "ci95": [
+        10.415490337254308,
+        13.304535118276982
+      ]
+    },
+    "tracker_on_kimera": {
+      "points": 15.921762987875034,
+      "ci95": [
+        14.295995433596095,
+        17.483509651021297
+      ]
+    },
+    "tracker_on_mac": {
+      "points": 33.31691701551341,
+      "ci95": [
+        30.833398627172013,
+        35.75109406512248
+      ]
+    }
+  },
+  "example_scene": 194,
+  "example": {
+    "Kimera": {
+      "selected": 300,
+      "scored": 65,
+      "lk_hits": 24,
+      "mac_hits": 34,
+      "lk_missing": 1
+    },
+    "MAC-VO": {
+      "selected": 300,
+      "scored": 44,
+      "lk_hits": 9,
+      "mac_hits": 30,
+      "lk_missing": 0
+    }
+  },
+  "min_per_scene": 156,
+  "max_per_scene": 300
+}

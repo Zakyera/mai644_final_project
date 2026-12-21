@@ -1,0 +1,43 @@
+{
+  "encoder_sha256": "bec6edd7e195bab863132f1e9659cdd26e6eaeae7cfd24a626828de294cf5b3a",
+  "seed": 731211,
+  "cutoff": 0.3870730400085449,
+  "checkpoint_sha256": "68a0785df82c99892e444e3a5f02280f11ecca1077d4b4efa827b0d4b404f42f",
+  "train": {
+    "families": [
+      "ambush",
+      "bamboo",
+      "bandage",
+      "cave",
+      "mountain",
+      "sleeping"
+    ],
+    "static_n": 84722,
+    "moving_n": 26960,
+    "static_kept": 0.9791081419229952,
+    "moving_rejected": 0.6163204747774481,
+    "auc": 0.9528406175106336
+  },
+  "calibration": {
+    "families": [
+      "alley",
+      "shaman"
+    ],
+    "static_n": 26174,
+    "moving_n": 7717,
+    "static_kept": 0.9500267440971957,
+    "moving_rejected": 0.16198004405857197,
+    "auc": 0.7204470695754182
+  },
+  "test": {
+    "families": [
+      "market",
+      "temple"
+    ],
+    "static_n": 28524,
+    "moving_n": 8585,
+    "static_kept": 0.9236081895947272,
+    "moving_rejected": 0.5020384391380315,
+    "auc": 0.8373990550580709
+  }
+}

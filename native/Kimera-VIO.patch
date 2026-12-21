@@ -1,0 +1,77 @@
+--- a/src/frontend/Tracker.cpp
++++ b/src/frontend/Tracker.cpp
+@@ -1,3 +1,4 @@
++#include "FrameWeights.h"
+ /**
+  * @file   Tracker.cpp
+  * @brief  Class describing temporal tracking
+@@ -148,6 +149,21 @@
+           << utils::Timer::toc(time_lukas_kanade_tic).count();
+   VLOG(2) << "Finished Optical Flow Pyr LK tracking.";
+ 
++  if(learned::enabled()) {
++    std::vector<learned::Row> rows;
++    auto inside=[](const cv::Point2f& p,const cv::Mat& img){
++      return p.x>=0 && p.y>=0 && p.x<=img.cols-1 && p.y<=img.rows-1;
++    };
++    for(size_t i=0;i<status.size();++i) {
++      auto j=indices_of_valid_landmarks[i];
++      if(status[i] && ref_frame->landmarks_age_.at(j)<=tracker_params_.max_feature_track_age_ &&
++         inside(px_ref[i],ref_frame->img_) && inside(px_cur[i],cur_frame->img_)){
++        rows.push_back({px_ref[i].x,px_ref[i].y,px_cur[i].x,px_cur[i].y,
++                        error[i],double(ref_frame->landmarks_.at(j))});
++      }
++    }
++    learned::scores(ref_frame->timestamp_,cur_frame->timestamp_,rows);
++  }
+   // TODO(Toni): use the error to further take only the best tracks?
+ 
+   // At this point cur_frame should have no keypoints...
+--- a/src/frontend/CMakeLists.txt
++++ b/src/frontend/CMakeLists.txt
+@@ -17,6 +17,7 @@
+   "${CMAKE_CURRENT_LIST_DIR}/StereoMatcher.cpp"
+   "${CMAKE_CURRENT_LIST_DIR}/StereoMatchingParams.cpp"
+   "${CMAKE_CURRENT_LIST_DIR}/StereoVisionImuFrontend.cpp"
++  "${CMAKE_CURRENT_LIST_DIR}/FrameWeights.cpp"
+   "${CMAKE_CURRENT_LIST_DIR}/Tracker.cpp"
+   "${CMAKE_CURRENT_LIST_DIR}/UndistorterRectifier.cpp"
+   "${CMAKE_CURRENT_LIST_DIR}/VisionImuFrontend.cpp"
+--- a/src/backend/VioBackend.cpp
++++ b/src/backend/VioBackend.cpp
+@@ -1,3 +1,4 @@
++#include "../frontend/FrameWeights.h"
+ /* ----------------------------------------------------------------------------
+  * Copyright 2017, Massachusetts Institute of Technology,
+  * Cambridge, MA 02139
+@@ -350,6 +351,7 @@
+ 
+   // extract relevant information from stereo frame
+   LandmarkIds landmarks_kf;
++  learned::keyframe(curr_kf_id_,timestamp_kf_nsec);
+   addStereoMeasurementsToFeatureTracks(
+       curr_kf_id_, smart_stereo_measurements_kf, &landmarks_kf);
+ 
+@@ -738,7 +740,8 @@
+ 
+   // Make sure the landmarks_kf vector is empty and has a suitable size.
+   const size_t& n_stereo_measurements = stereo_meas_kf.size();
+-  landmarks_kf->resize(n_stereo_measurements);
++  landmarks_kf->clear();
++  landmarks_kf->reserve(n_stereo_measurements);
+ 
+   // Store landmark ids.
+   // TODO(Toni): the concept of feature tracks should not be in the Backend...
+@@ -756,7 +759,11 @@
+     DCHECK(std::find(landmarks_kf->begin(),
+                      landmarks_kf->end(),
+                      lmk_id_in_kf_i) == landmarks_kf->end());
+-    (*landmarks_kf)[i] = lmk_id_in_kf_i;
++    const float keep = learned::enabled() ? learned::lookup(frame_num, lmk_id_in_kf_i) : 1.f;
++    CHECK(keep==0.f || keep==1.f);
++    if (learned::enabled()) learned::record_use(frame_num,lmk_id_in_kf_i,keep);
++    if(keep==0.f) continue;
++    landmarks_kf->push_back(lmk_id_in_kf_i);
+ 
+     // Add features to vio->featureTracks_ if they are new.
+     const FeatureTracks::iterator& feature_track_it =

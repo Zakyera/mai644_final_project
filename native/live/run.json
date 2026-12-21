@@ -1,0 +1,14 @@
+{
+  "mission": "ETH-1",
+  "mode": "fresh",
+  "channels": [
+    "real"
+  ],
+  "limit": 3470,
+  "short": false,
+  "tuning": {
+    "width": 320,
+    "height": 240,
+    "iterations": 6
+  }
+}

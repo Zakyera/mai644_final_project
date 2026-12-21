@@ -1,0 +1,24 @@
+{
+  "selected_projection_checks": 23,
+  "max_projection_error_px": 0.0,
+  "test_results": {
+    "all": {
+      "static": 28524,
+      "moving": 8585,
+      "retain_static": 0.9236081895947272,
+      "reject_moving": 0.5020384391380315
+    },
+    "correct_lk_within_1px": {
+      "static": 23088,
+      "moving": 3197,
+      "retain_static": 0.9510568260568261,
+      "reject_moving": 0.5007819831091649
+    },
+    "bad_lk_over_3px": {
+      "static": 3645,
+      "moving": 3891,
+      "retain_static": 0.792318244170096,
+      "reject_moving": 0.5026985350809561
+    }
+  }
+}

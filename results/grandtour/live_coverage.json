@@ -1,0 +1,33 @@
+{
+  "settings": {
+    "width": 320,
+    "height": 240,
+    "iterations": 6
+  },
+  "completed_missions": 23,
+  "completed_replays": 29,
+  "outcome_counts": {
+    "higher": 9,
+    "lower": 11,
+    "unchanged": 1,
+    "mixed": 2
+  },
+  "unscored_missions": [
+    "ARC-1",
+    "ARC-3",
+    "ARC-5",
+    "CON-1",
+    "ETH-3",
+    "KÄB-3",
+    "PIL-1",
+    "SBB-1",
+    "SNOW-1"
+  ],
+  "excluded": {
+    "ARC-2": "Repacked stereo and IMU available. The released test split withholds the Leica reference.",
+    "HEAP-1": "Only 61.1 s of Alphasense IMU for 303.4 s of stereo, confirmed in the release.",
+    "ARC-7": "No Leica prism positions in the local or public release.",
+    "CON-4": "No Leica prism positions in the local or public release.",
+    "SPX-2": "No Leica prism positions in the local or public release."
+  }
+}

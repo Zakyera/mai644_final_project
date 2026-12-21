@@ -1,0 +1,21 @@
+<launch>
+  <!-- The stock ROS publisher supplies both the baseline and the switch hook. -->
+  <arg name="params_folder" default="/mission/profile"/>
+  <include file="$(find kimera_vio_ros)/launch/kimera_vio_ros.launch">
+    <arg name="online" value="true"/>
+    <arg name="should_use_sim_time" value="true"/>
+    <arg name="params_folder" value="$(arg params_folder)"/>
+    <arg name="left_cam_topic" value="/boxi/alphasense/front_left/image_raw"/>
+    <arg name="right_cam_topic" value="/boxi/alphasense/front_right/image_raw"/>
+    <arg name="rgb_image_transport" value="compressed"/>
+    <arg name="imu_topic" value="/boxi/alphasense/imu"/>
+    <arg name="base_link_frame_id" value="alphasense_imu"/>
+    <arg name="left_cam_frame_id" value="alphasense_front_left"/>
+    <arg name="right_cam_frame_id" value="alphasense_front_right"/>
+    <arg name="force_same_image_timestamp" value="true"/>
+    <arg name="use_rviz" value="true"/>
+    <arg name="visualize" value="true"/>
+    <arg name="viz_type" value="2"/>
+    <arg name="use_lcd" value="false"/>
+  </include>
+</launch>

@@ -1,0 +1,25 @@
+{
+  "opencv": "4.11.0",
+  "reproduced_zero_start_lk_for_all_queries": true,
+  "maximum_allowed_component_difference_px": 1e-05,
+  "all_kitti_queries": 60000,
+  "all_sintel_queries_both_renders": 612812,
+  "eligible_kitti": 9643,
+  "eligible_each_sintel_render": 258149,
+  "identical_sintel_render_queries_and_truth": true,
+  "sintel_pairs_per_render": 1041,
+  "hybrid_uses_raw_mac_endpoint_without_clipping_or_fallback": true,
+  "lk_settings": {
+    "winSize": [
+      24,
+      24
+    ],
+    "maxLevel": 4,
+    "criteria": [
+      3,
+      30,
+      0.1
+    ],
+    "flags": 4
+  }
+}
